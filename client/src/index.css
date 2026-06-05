@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* App color themes                                                    */
+/* Each theme is a set of space-separated RGB channels consumed by the */
+/* Tailwind color tokens. Swap `document.documentElement.dataset.theme`*/
+/* to re-theme the whole app at runtime.                               */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme='aurora'] {
+  color-scheme: dark;
+  --ink-950: 6 8 15;
+  --ink-900: 10 14 26;
+  --ink-850: 13 18 32;
+  --ink-800: 17 23 41;
+  --ink-700: 26 34 56;
+  --ink-600: 39 49 77;
+  --brand-50: 238 243 255;
+  --brand-100: 219 230 255;
+  --brand-200: 184 204 255;
+  --brand-300: 143 171 255;
+  --brand-400: 91 140 255;
+  --brand-500: 59 108 246;
+  --brand-600: 42 82 216;
+  --brand-700: 34 65 173;
+  --brand-800: 31 58 138;
+  --accent-purple: 168 123 255;
+  --accent-green: 61 220 151;
+}
+
+[data-theme='ocean'] {
+  --ink-950: 4 9 18;
+  --ink-900: 7 14 28;
+  --ink-850: 9 18 34;
+  --ink-800: 13 24 44;
+  --ink-700: 20 36 60;
+  --ink-600: 32 52 82;
+  --brand-50: 230 245 255;
+  --brand-100: 200 233 255;
+  --brand-200: 150 214 255;
+  --brand-300: 96 188 255;
+  --brand-400: 40 160 250;
+  --brand-500: 14 130 235;
+  --brand-600: 10 104 200;
+  --brand-700: 12 82 158;
+  --brand-800: 16 64 120;
+  --accent-purple: 90 170 255;
+  --accent-green: 61 220 151;
+}
+
+[data-theme='forest'] {
+  --ink-950: 6 12 14;
+  --ink-900: 9 17 22;
+  --ink-850: 11 21 27;
+  --ink-800: 15 27 35;
+  --ink-700: 22 40 50;
+  --ink-600: 33 56 68;
+  --brand-50: 228 252 240;
+  --brand-100: 196 246 220;
+  --brand-200: 142 234 190;
+  --brand-300: 78 216 158;
+  --brand-400: 38 198 130;
+  --brand-500: 20 168 104;
+  --brand-600: 14 136 84;
+  --brand-700: 16 106 68;
+  --brand-800: 18 82 56;
+  --accent-purple: 45 212 191;
+  --accent-green: 61 220 151;
+}
+
+[data-theme='ember'] {
+  --ink-950: 16 8 9;
+  --ink-900: 23 12 13;
+  --ink-850: 29 15 16;
+  --ink-800: 38 20 22;
+  --ink-700: 54 30 32;
+  --ink-600: 78 44 47;
+  --brand-50: 255 235 236;
+  --brand-100: 255 213 214;
+  --brand-200: 255 173 176;
+  --brand-300: 255 128 132;
+  --brand-400: 248 88 96;
+  --brand-500: 228 52 64;
+  --brand-600: 198 36 50;
+  --brand-700: 162 30 44;
+  --brand-800: 128 26 38;
+  --accent-purple: 255 146 88;
+  --accent-green: 61 220 151;
+}
+
+[data-theme='nebula'] {
+  --ink-950: 11 8 18;
+  --ink-900: 17 12 27;
+  --ink-850: 21 15 33;
+  --ink-800: 29 21 45;
+  --ink-700: 42 31 64;
+  --ink-600: 62 46 92;
+  --brand-50: 244 238 255;
+  --brand-100: 233 219 255;
+  --brand-200: 210 184 255;
+  --brand-300: 182 140 255;
+  --brand-400: 152 100 250;
+  --brand-500: 128 70 235;
+  --brand-600: 104 50 205;
+  --brand-700: 84 40 165;
+  --brand-800: 66 32 128;
+  --accent-purple: 244 114 182;
+  --accent-green: 61 220 151;
+}
+
+[data-theme='solar'] {
+  --ink-950: 16 12 6;
+  --ink-900: 23 17 9;
+  --ink-850: 29 22 11;
+  --ink-800: 38 29 15;
+  --ink-700: 54 41 23;
+  --ink-600: 78 59 34;
+  --brand-50: 255 247 230;
+  --brand-100: 255 237 200;
+  --brand-200: 255 219 150;
+  --brand-300: 255 196 96;
+  --brand-400: 250 170 50;
+  --brand-500: 230 142 24;
+  --brand-600: 200 112 16;
+  --brand-700: 160 86 16;
+  --brand-800: 124 66 16;
+  --accent-purple: 255 138 92;
+  --accent-green: 61 220 151;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 text-slate-200 font-sans antialiased;
+    margin: 0;
+  }
+
+  ::selection {
+    background: rgb(var(--brand-400) / 0.35);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-500 to-accent-purple text-white shadow-glow
+      hover:from-brand-400 hover:to-accent-purple hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-600 bg-ink-800 text-slate-200 hover:border-brand-400/60 hover:bg-ink-700;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-ink-700/70 hover:text-white;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-850 px-4 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 transition-colors focus:border-brand-400 focus:outline-none
+      focus:ring-2 focus:ring-brand-400/30;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-700 bg-ink-850/80 shadow-card backdrop-blur;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink-600 bg-ink-800 px-3 py-1
+      text-xs font-medium text-slate-300;
+  }
+}
+
+/* Slim, themed scrollbars for the terminal and editor surrounds. */
+.scrollbar-slim::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scrollbar-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb {
+  background: rgb(var(--ink-600));
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scrollbar-slim::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-700));
+  background-clip: padding-box;
+}
+
+/* Subtle radial glow used behind the landing hero. */
+.hero-glow {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgb(var(--brand-400) / 0.18) 0%, transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, rgb(var(--accent-purple) / 0.14) 0%, transparent 70%);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--brand-400) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--brand-400) / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}

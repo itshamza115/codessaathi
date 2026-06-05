@@ -1,0 +1,22 @@
+# Render blueprint for the CodesSaathi backend (Express + Socket.IO).
+# The frontend is deployed separately as a static site (e.g. on Vercel).
+#
+# To use: push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" and point it at the repo.
+services:
+  - type: web
+    name: codessaathi-server
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '20'
+      # Set this to your deployed frontend URL (e.g. https://codessaathi.vercel.app)
+      # to lock down CORS. Leave unset to allow any origin (fine for a demo).
+      - key: CLIENT_ORIGIN
+        sync: false
