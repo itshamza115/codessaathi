@@ -27,6 +27,7 @@ export interface EditorHandle {
   insertText: (text: string) => void;
   focus: () => void;
   clearAll: () => void;
+  setContent: (text: string) => void;
 }
 
 interface CodeEditorProps {
@@ -158,6 +159,15 @@ const CodeEditor = forwardRef<EditorHandle, CodeEditorProps>(function CodeEditor
           { range: model.getFullModelRange(), text: '', forceMoveMarkers: true },
         ]);
         editor.focus();
+      },
+      setContent(text: string) {
+        const editor = editorRef.current;
+        const model = editor?.getModel();
+        if (!editor || !model || model.getValue() === text) return;
+        // Not suppressed: a genuine local change, so it broadcasts to the room.
+        editor.executeEdits('set-content', [
+          { range: model.getFullModelRange(), text, forceMoveMarkers: true },
+        ]);
       },
     }),
     [],

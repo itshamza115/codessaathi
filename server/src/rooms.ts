@@ -15,15 +15,10 @@ export interface RoomState {
 
 export const DEFAULT_LANGUAGE = 'javascript';
 
-export const DEFAULT_CODE = `// Welcome to CodesSaathi — code together, in real time.
-// Share the room key with a partner and start editing.
-// Pick a language on the right, then hit "Run" to execute your code.
-
-function greet(name) {
-  return \`Hello, \${name}!\`;
-}
-
-console.log(greet('CodesSaathi'));
+// Must stay in sync with the JavaScript starter in the client's languageOptions
+// so a freshly seeded room counts as "untouched" demo code.
+export const DEFAULT_CODE = `// Welcome to CodesSaathi - edit together, run, and share.
+console.log("Hello Dunya");
 `;
 
 const rooms = new Map<string, RoomState>();

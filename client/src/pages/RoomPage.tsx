@@ -13,7 +13,7 @@ import Terminal from '../components/Terminal';
 import { useToast } from '../components/Toast';
 import { useRoom } from '../hooks/useRoom';
 import { normalizeRoomKey } from '../utils/generateRoomId';
-import { isExecutable } from '../utils/languageOptions';
+import { isExecutable, getStarter, isStarterOrEmpty } from '../utils/languageOptions';
 import { runCode, type ExecuteResult } from '../utils/execute';
 import { copyText, readClipboardText } from '../utils/clipboard';
 
@@ -138,6 +138,19 @@ export default function RoomPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleRun, runnable, isRunning]);
 
+  const handleLanguageChange = useCallback(
+    (lang: string) => {
+      changeLanguage(lang);
+      // Swap in the language's "Hello Dunya" demo, but only if the editor still
+      // holds untouched starter code (never overwrite real work).
+      const current = editorRef.current?.getCode() ?? '';
+      if (isStarterOrEmpty(current)) {
+        editorRef.current?.setContent(getStarter(lang));
+      }
+    },
+    [changeLanguage],
+  );
+
   const handleCopyKey = useCallback(async () => {
     const ok = await copyText(roomId);
     pushToast(
@@ -254,7 +267,7 @@ export default function RoomPage() {
         users={users}
         connected={connected}
         language={language}
-        onLanguageChange={changeLanguage}
+        onLanguageChange={handleLanguageChange}
         onRun={handleRun}
         isRunning={isRunning}
         runnable={runnable}
